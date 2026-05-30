@@ -8,6 +8,7 @@ Botun amacı, bir tarayıcı açıp [siteye](https://cs2rep.gg) girip bakana kad
 Yaptığı iş basit. Belirlenen URL'i açar ve sitenin yüklenmesini bekledikten sonra ekran görüntüsü alıp Discord'a gönderir.
 
 Aslında site API desteği verse ortaya çok daha kullanışlı bir şeyler çıkarabilirdim ama işimizi en kolay ve en hızlı şekilde çözen yöntem bu oldu.
+Not: Artık site API desteği veriyor - https://csrep.gg/docs
 
 # Kurulum
 Projenin çalışması için hostladığınız makinede (local pc/vds) Chrome tabanlı bir tarayıcı olması gerekiyor ve Path'ini (chrome.exe) config kısmında belirtmeniz gerekiyor.
