@@ -1,0 +1,20 @@
+{
+  "name": "csrep",
+  "version": "1.0.0",
+  "description": "CSRep Disord Bot",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node ."
+  },
+  "author": "zedyN",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "discord.js": "^14.26.2",
+    "level": "^10.0.0",
+    "puppeteer": "^24.40.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
