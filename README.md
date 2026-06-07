@@ -1,21 +1,44 @@
 # csrep-bot
-[csrep.gg](https://cs2rep.gg) sitesi için basit Discord botu.
 
-Arkadaşlarla CS2 oynadığımız dönemlerde sık sık https://cs2rep.gg sitesinden istatistiklerimize bakıyorduk ve bizim için zaman kaybıydı bu. Bir süre sonra işi biraz basitleştirmek istedim ve bu projeyi geliştirdim.
+CS2 oyuncularının istatistiklerini Discord üzerinden hızlıca görüntüleyebilmesi için geliştirilmiş basit bir Discord botu.
 
-Botun amacı, bir tarayıcı açıp [siteye](https://cs2rep.gg) girip bakana kadar direkt Discord üzerinden `!stats <steamId>` komutu ile istatistikleri görüntülemek. Tabi işleri daha da kolaylaştırmak için `!link` (eşleştirme) sistemi de ekledim.
+Arkadaşlarla CS2 oynadığımız dönemlerde sık sık cs2rep.gg üzerinden istatistiklerimize bakıyorduk. Ancak her seferinde siteye girip oyuncu profili aramak gereksiz zaman kaybına dönüşmeye başlamıştı. Bu süreci biraz daha pratik hale getirmek için bu projeyi geliştirdim.
 
-Yaptığı iş basit. Belirlenen URL'i açar ve sitenin yüklenmesini bekledikten sonra ekran görüntüsü alıp Discord'a gönderir.
+Botun amacı oldukça basit: Tarayıcı açıp siteye gitmek yerine, Discord üzerinden `!stats <steamId>` komutunu kullanarak oyuncu istatistiklerini görüntülemek. Kullanımı daha da kolaylaştırmak için bir hesap eşleştirme sistemi (`!link`) de ekledim.
 
-Aslında site API desteği verse ortaya çok daha kullanışlı bir şeyler çıkarabilirdim ama işimizi en kolay ve en hızlı şekilde çözen yöntem bu oldu.
+## Nasıl Çalışıyor?
 
-Not: Artık site API desteği veriyor - https://csrep.gg/docs
+Bot, ilgili oyuncunun profil URL'ini açar, sayfanın tamamen yüklenmesini bekler ve ardından ekran görüntüsü alarak sonucu Discord kanalına gönderir.
 
-# Kurulum
-Projenin çalışması için hostladığınız makinede (local pc/vds) Chrome tabanlı bir tarayıcı olması gerekiyor ve Path'ini (chrome.exe) config kısmında belirtmeniz gerekiyor.
+Normal şartlarda site bir API sunsaydı çok daha gelişmiş ve verimli bir sistem geliştirilebilirdi. Ancak proje geliştirildiği dönemde API desteği bulunmadığından, ihtiyacımızı en hızlı ve pratik şekilde çözen yöntem bu oldu.
 
-```Örnek -> "chromePath": "C:\\Users\\x\\AppData\\Local\\imput\\Helium\\Application\\chrome.exe"```
+> Not: Site artık resmi API desteği sunuyor.
+> https://csrep.gg/docs
 
-Daha sonra projeyi hostladığınız makinede çalıştırın. Ardından Discord sunucunuzda `!stats` komutunu kullanın. Daha sonra hostladığınız makinede bir tarayıcı açılacak. Açılan tarayıcı penceresinden Cloudflare doğrulamasını manuel olarak yapın. Bir kez yaptıktan sonra bir daha istemeyecektir ve sistem olması gerektiği gibi çalışacaktır.
+## Kurulum
 
-Bu projeyi çok kötü bir VDS üzerinde kullandığımız için bekleme süreleri (`setTimeout()`) olması gerektiğinden fazla. Eğer hostladığınız makine güçlü ise bu bekleme sürelerini `commands/mystats.js` kısmından bulup düşürebilirsiniz. Eğer çok uzun tutarsanız bu süreyi doğal olarak bot yavaş çalışır, vakit kaybı olur. Eğer çok kısa tutarsanız, site tam açılmadığı için bot SS aldığında Loader kısmını SS alır yani istatistikler tam yüklenmeden SS alır buda işinize yaramaz.
+Projeyi çalıştıracağınız makinede (yerel bilgisayar veya VDS) Chrome tabanlı bir tarayıcının kurulu olması gerekir. Tarayıcı yolunu (`chrome.exe`) yapılandırma dosyasında belirtmeniz gerekmektedir.
+
+Örnek:
+
+```json
+{
+  "chromePath": "C:\\Users\\x\\AppData\\Local\\imput\\Helium\\Application\\chrome.exe"
+}
+```
+
+Yapılandırmayı tamamladıktan sonra botu çalıştırın ve Discord sunucunuzda `!stats` komutunu kullanın.
+
+İlk kullanımda bot, barındırdığınız makinede bir tarayıcı penceresi açacaktır. Açılan pencereden Cloudflare doğrulamasını manuel olarak tamamlamanız gerekir. Bu işlem genellikle yalnızca bir kez yapılır; doğrulama sonrasında bot normal şekilde çalışmaya devam eder.
+
+## Performans Notu
+
+Bu proje geliştirilirken oldukça düşük özelliklere sahip bir VDS kullanıldığı için bekleme süreleri (`setTimeout`) normalden uzun tutulmuştur.
+
+Daha güçlü bir sunucu veya bilgisayarda çalıştırıyorsanız, `commands/mystats.js` dosyasındaki bekleme sürelerini azaltabilirsiniz.
+
+* Süre çok uzun olursa bot gereğinden yavaş çalışır.
+* Süre çok kısa olursa sayfa tam yüklenmeden ekran görüntüsü alınabilir.
+* Bu durumda istatistikler yerine yükleme ekranı (loader) görüntülenir.
+
+Bu nedenle kullandığınız sunucunun performansına göre uygun süreleri belirlemeniz önerilir.
